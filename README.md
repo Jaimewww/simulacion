@@ -12,6 +12,7 @@ Trabajos prácticos de la asignatura **Simulación** (5.º ciclo, FEIRNNR — Ca
 | `unidad1/practicas/APE4/` | APE 004 — Modelo SIR en Java y NetLogo |
 | `unidad2/practicas/APE5/` | APE 005 — Implementación y análisis del Generador Congruencial Lineal en Python y Java |
 | `unidad2/practicas/APE6/` | APE 006 — Validación estadística de números pseudoaleatorios mediante Chi-cuadrado y Kolmogorov-Smirnov |
+| `unidad2/practicas/APE7/` | APE 007 — Estimación de resultados mediante el método de Monte Carlo |
 
 ## APE 001 — Modelo de probabilidad de lluvia
 
@@ -85,5 +86,15 @@ uniformidad y falla en independencia serial, lo que muestra que estas pruebas va
 propiedades, no demuestran aleatoriedad.
 
 Instrucciones, resultados y el PDF del reporte de cada práctica en su
-[`unidad2/practicas/APE5/README.md`](unidad2/practicas/APE5/README.md) y
-[`unidad2/practicas/APE6/README.md`](unidad2/practicas/APE6/README.md).
+[`unidad2/practicas/APE5/README.md`](unidad2/practicas/APE5/README.md),
+[`unidad2/practicas/APE6/README.md`](unidad2/practicas/APE6/README.md) y
+[`unidad2/practicas/APE7/README.md`](unidad2/practicas/APE7/README.md).
+
+**APE 007** (`unidad2/practicas/APE7/`): estimación de π por Monte Carlo con
+el modelo `π ≈ 4·(Nc/N)` en Python y Java, usando el mismo generador MINSTD
+(Park–Miller) implementado a mano en ambos lenguajes y semillas distintas
+(42 y 2025). Tamaños de muestra de 1 000 a 1 000 000 puntos: el error baja de
+~0.5–0.8 % a menos de 0.05 % siguiendo la tendencia `O(1/√N)`, Java corre
+~30–40× más rápido, y la comparación Chi-cuadrado de homogeneidad (df = 1,
+crítico 3.841) no muestra diferencia estadísticamente significativa entre
+lenguajes en ningún tamaño de muestra.
