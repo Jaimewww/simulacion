@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 375">
+<rect width="850" height="375" fill="white"/>
+<g font-family="sans-serif" font-size="13">
+<text x="72" y="26" font-size="18">Histograma de la muestra uniforme</text>
+<text x="347" y="352">U</text>
+<text transform="translate(18 205) rotate(-90)">Densidad</text>
+<path d="M72 308.00 h550 M72 308 v5" stroke="#ccc"/>
+<text x="65" y="312.00" text-anchor="end">0.00</text>
+<text x="72" y="328" text-anchor="middle">0.00</text>
+<path d="M72 256.00 h550 M182 308 v5" stroke="#ccc"/>
+<text x="65" y="260.00" text-anchor="end">0.24</text>
+<text x="182" y="328" text-anchor="middle">0.20</text>
+<path d="M72 204.00 h550 M292 308 v5" stroke="#ccc"/>
+<text x="65" y="208.00" text-anchor="end">0.49</text>
+<text x="292" y="328" text-anchor="middle">0.40</text>
+<path d="M72 152.00 h550 M402 308 v5" stroke="#ccc"/>
+<text x="65" y="156.00" text-anchor="end">0.73</text>
+<text x="402" y="328" text-anchor="middle">0.60</text>
+<path d="M72 100.00 h550 M512 308 v5" stroke="#ccc"/>
+<text x="65" y="104.00" text-anchor="end">0.97</text>
+<text x="512" y="328" text-anchor="middle">0.80</text>
+<path d="M72 48.00 h550 M622 308 v5" stroke="#ccc"/>
+<text x="65" y="52.00" text-anchor="end">1.21</text>
+<text x="622" y="328" text-anchor="middle">1.00</text>
+<path fill="none" stroke="#2463a6" stroke-width="2" d="M72 308 V95.79 h18.333333 V107.37 h18.333333 V111.23 h18.333333 V94.51 h18.333333 V102.22 h18.333333 V84.86 h18.333333 V90.00 h18.333333 V104.15 h18.333333 V101.58 h18.333333 V99.01 h18.333333 V85.50 h18.333333 V100.29 h18.333333 V75.86 h18.333333 V96.43 h18.333333 V84.22 h18.333333 V98.36 h18.333333 V89.36 h18.333333 V94.51 h18.333333 V94.51 h18.333333 V79.07 h18.333333 V79.72 h18.333333 V99.65 h18.333333 V91.93 h18.333333 V81.00 h18.333333 V83.57 h18.333333 V99.01 h18.333333 V95.15 h18.333333 V111.23 h18.333333 V79.72 h18.333333 V99.65 h18.333333 V308"/>
+<text x="640" y="65" fill="#2463a6">Muestra uniforme</text>
+</g>
+</svg>
