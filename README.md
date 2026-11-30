@@ -13,6 +13,7 @@ Trabajos prácticos de la asignatura **Simulación** (5.º ciclo, FEIRNNR — Ca
 | `unidad2/practicas/APE5/` | APE 005 — Implementación y análisis del Generador Congruencial Lineal en Python y Java |
 | `unidad2/practicas/APE6/` | APE 006 — Validación estadística de números pseudoaleatorios mediante Chi-cuadrado y Kolmogorov-Smirnov |
 | `unidad2/practicas/APE7/` | APE 007 — Estimación de resultados mediante el método de Monte Carlo |
+| `unidad2/practicas/APE8/` | APE 008 — Generación de variables aleatorias por transformada inversa |
 
 ## APE 001 — Modelo de probabilidad de lluvia
 
@@ -98,3 +99,12 @@ el modelo `π ≈ 4·(Nc/N)` en Python y Java, usando el mismo generador MINSTD
 ~30–40× más rápido, y la comparación Chi-cuadrado de homogeneidad (df = 1,
 crítico 3.841) no muestra diferencia estadísticamente significativa entre
 lenguajes en ningún tamaño de muestra.
+
+## APE 008 — Transformada inversa
+
+Generación de 10 000 valores uniformes y transformación a muestras exponenciales
+para λ = 0,5, 1 y 2. Las versiones en Python y Java comparan los histogramas, la
+media y la varianza empíricas con sus valores teóricos.
+
+[Instrucciones y código](unidad2/practicas/APE8/README.md) ·
+[Informe técnico (PDF)](unidad2/practicas/APE8/reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.pdf)

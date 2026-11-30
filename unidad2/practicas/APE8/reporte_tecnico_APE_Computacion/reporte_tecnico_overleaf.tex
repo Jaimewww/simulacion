@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{helvet}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{setspace}
+
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{
+  a4paper,
+  left=3.0cm,
+  right=3.0cm,
+  top=2.35cm,
+  bottom=2.35cm,
+  headheight=1.9cm,
+  headsep=0.45cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=1.35cm]{reporte_tecnico_overleaf_logo.png}}
+\fancyhead[R]{\vspace{0.1cm}\small FEIRNNR - Carrera de Computación}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\headrule}{%
+  {\color{gray!65}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}%
+}
+\makeatother
+
+\titleformat{\section}
+  {\bfseries\fontsize{15}{17}\selectfont}
+  {\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\bfseries\fontsize{11.5}{13.5}\selectfont}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{0.7ex}{0.2ex}
+\titlespacing*{\subsection}{0pt}{0.5ex}{0.1ex}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\newcommand{\pendiente}{\textit{\small Pendiente de redacción.}}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\vspace*{0.15cm}
+
+\begin{center}
+{\bfseries\fontsize{23}{26}\selectfont
+Reporte Técnico de Actividades\\
+Práctico-Experimentales Nro. 008\par}
+\vspace{0.25cm}
+{\small Generación de variables aleatorias mediante el método de Transformada Inversa\par}
+\end{center}
+
+\section{Datos de Identificación del Estudiante y la Práctica}
+
+\noindent
+\begin{tabularx}{\textwidth}{|L{0.43\textwidth}|Y|}
+\hline
+\textbf{Nombre del estudiante(s)} & \textit{[Nombre del estudiante]} \\ \hline
+\textbf{Asignatura} & Simulación \\ \hline
+\textbf{Ciclo} & 5 \\ \hline
+\textbf{Unidad} & U2: Generación de números pseudoaleatorios y generación de variables aleatorias \\ \hline
+\textbf{Resultado de aprendizaje de la unidad} & R2. Interpreta los resultados de una simulación, bajo los principios de solidaridad, transparencia, responsabilidad y honestidad. \\ \hline
+\textbf{Práctica Nro.} & 008 \\ \hline
+\textbf{Título de la Práctica} & Generación de variables aleatorias mediante el método de Transformada Inversa \\ \hline
+\textbf{Nombre del Docente} & José O. Guamán Q. \\ \hline
+\textbf{Fecha} & 19 y 20 de noviembre de 2026 \\ \hline
+\textbf{Horario} & \makecell[tl]{Jueves 10h30 -- 11h30\\Viernes 07h30 -- 09h30} \\ \hline
+\textbf{Lugar} & Aula \\ \hline
+\textbf{Tiempo planificado en el Sílabo} & 3 horas \\ \hline
+\end{tabularx}
+
+\section{Objetivo(s) de la Práctica}
+
+Implementar el método de Transformada Inversa para generar variables aleatorias con
+distribuciones específicas.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.1em,topsep=0.15em]
+  \item Generar variables uniformes y exponenciales.
+  \item Implementar la Transformada Inversa.
+  \item Comparar las muestras obtenidas con distribuciones teóricas.
+\end{enumerate}
+
+\section{Materiales, Reactivos, Equipos y Herramientas}
+
+La implementación requiere los siguientes recursos de la guía:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em,topsep=0.15em]
+  \item Computador.
+  \item Python 3.10 o superior.
+  \item NumPy (generación de la muestra uniforme y de los vectores de datos).
+  \item Matplotlib (histogramas y curvas de densidad teórica en formato PNG).
+  \item JDK 17 o superior (implementación equivalente en Java, sin dependencias externas).
+  \item Generador de números pseudoaleatorios: \texttt{numpy.random.default\_rng} en Python y
+        \texttt{java.util.Random} en Java, ambos inicializados con semilla fija.
+\end{itemize}
+
+Se puede usar cualquiera de los editores o entornos de desarrollo sugeridos en la guía.
+No se requiere Pandas: los cálculos se resuelven con NumPy y la biblioteca estándar de Java.
+
+\section{Procedimiento / Metodología Ejecutada}
+
+\subsection{Estructura de los programas}
+
+La práctica se resolvió con dos programas independientes y equivalentes, uno por lenguaje,
+más el presente reporte:
+
+\begin{verbatim}
+APE8/
+  simulaciones/
+    python/simulacion.py   # Python: NumPy + Matplotlib (PNG)
+    java/Simulacion.java   # Java: biblioteca estandar (SVG)
+  reporte_tecnico_APE_Computacion/
+    reporte_tecnico_overleaf.tex
+    graficos/
+      uniforme.png
+      exponencial.png
+      comparacion_lambda.png
+\end{verbatim}
+
+Ambos programas siguen la misma organización interna, alineada con los algoritmos de la
+guía: (1) generación de la muestra uniforme, (2) transformación inversa para cada tasa,
+(3) cálculo de medidas estadísticas y errores porcentuales, y (4) construcción de los
+gráficos. Las constantes del experimento (\texttt{SIZE}, \texttt{SEED}, \texttt{RATES},
+\texttt{BINS}) se declaran al inicio, y la lógica de graficación está aislada del cálculo.
+
+\subsection{Generación de la muestra uniforme}
+
+Se generaron $N = 10\,000$ números uniformes mediante los generadores pseudoaleatorios
+propios de cada lenguaje, fijando la semilla en 42 para que la ejecución sea reproducible:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em,topsep=0.15em]
+  \item Python: \texttt{numpy.random.default\_rng(42)}, es decir, el generador PCG64 de NumPy.
+  \item Java: \texttt{new java.util.Random(42)}, basado en un generador congruencial lineal.
+\end{itemize}
+
+Los dos generadores son independientes: la misma semilla no produce la misma secuencia en
+lenguajes distintos, por lo que las muestras de Python y de Java no coinciden valor a valor.
+La comparación entre ambos es estadística (media, varianza y forma del histograma), no
+numérica. Dentro de un mismo lenguaje, en cambio, la muestra uniforme se genera una sola vez
+y se reutiliza, de modo que las tres muestras exponenciales comparadas solo difieren por el
+valor de $\lambda$ (números aleatorios comunes).
+
+El intervalo de trabajo es abierto, $U \in (0,1)$. Python vuelve a muestrear los valores
+que resultan exactamente en 0 y Java repite la extracción mientras el valor sea 0. Con ello
+se garantiza $1-U>0$, se evita $\ln(0)$ y la transformación inversa queda siempre definida.
+
+\subsection{Aplicación de la Transformada Inversa}
+
+Para cada valor uniforme se calculó
+\[
+X = F^{-1}(U) = -\frac{\ln(1-U)}{\lambda}, \qquad \lambda > 0,
+\]
+comprobando primero que la tasa sea mayor que cero (en caso contrario ambos programas
+rechazan la entrada con un error explícito). En lugar de \texttt{ln(1-U)} se utilizó la
+función \texttt{log1p(-U)}, numéricamente equivalente pero más precisa, porque evita la
+pérdida de dígitos significativos que ocurre al restar $U$ de 1 cuando $U$ es muy cercano a 0.
+Se trabajó con las tasas $\lambda \in \{0.5,\ 1.0,\ 2.0\}$ sobre la misma muestra uniforme.
+
+\subsection{Histogramas y comparación teórica}
+
+Cada histograma se construyó con 30 bins y se normalizó por densidad, de modo que su área
+total es 1 y resulta directamente comparable con la función de densidad teórica. En Python
+esto se obtiene con \texttt{density=True} de Matplotlib; en Java la densidad de cada bin se
+calculó como $\hat{f}_j = n_j / (N\,\Delta x)$, con $\Delta x$ el ancho del bin. Sobre cada
+histograma exponencial se dibujó la curva $f(x) = \lambda e^{-\lambda x}$.
+
+Las figuras del reporte se generan en PNG desde Python. El programa Java no usa bibliotecas
+externas ni requiere entorno gráfico: escribe los mismos tres gráficos en formato SVG dentro
+de la carpeta \texttt{graficos-java}, con la muestra como línea continua y la curva teórica
+como línea discontinua.
+
+\subsection{Medidas estadísticas y errores porcentuales}
+
+Para cada tasa se calcularon la media y la varianza empíricas, junto con los valores
+teóricos $E[X] = 1/\lambda$ y $\mathrm{Var}(X) = 1/\lambda^2$. En ambos lenguajes la
+varianza empírica se calculó con divisor $N$, sin la corrección de Bessel. Los errores
+porcentuales se obtuvieron como
+\[
+E_{\%} = 100\cdot\frac{\left|\,m_{\text{experimental}} - m_{\text{teórico}}\,\right|}{m_{\text{teórico}}},
+\]
+aplicada por separado a la media y a la varianza. Ambos programas imprimen en consola el
+tamaño de las muestras, los primeros diez pares $(U, X)$, y una línea por tasa con la media y
+la varianza experimentales, las teóricas y sus errores porcentuales.
+
+\section{Resultados}
+
+La figura~\ref{fig:uniforme} muestra el histograma de la muestra uniforme. La
+figura~\ref{fig:exponencial} incluye la densidad teórica para $\lambda = 0.5$, y la
+figura~\ref{fig:comparacion} reúne los histogramas y las curvas de las tres tasas.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{graficos/uniforme.png}
+  \caption{Muestra de 10\,000 números uniformes $U(0,1)$ generada con semilla fija
+  (histograma de 30 bins normalizado por densidad).}
+  \label{fig:uniforme}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{graficos/exponencial.png}
+  \caption{Muestra exponencial obtenida por Transformada Inversa para $\lambda = 0.5$ y
+  densidad teórica $f(x) = \lambda e^{-\lambda x}$.}
+  \label{fig:exponencial}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{graficos/comparacion_lambda.png}
+  \caption{Comparación de las muestras exponenciales para $\lambda = 0.5$, $1.0$ y $2.0$,
+  generadas a partir de la misma muestra uniforme.}
+  \label{fig:comparacion}
+\end{figure}
+
+La tabla~\ref{tab:medidas} reproduce la estructura de comparación de la guía. Los valores
+teóricos corresponden a $E[X]=1/\lambda$ y $\mathrm{Var}(X)=1/\lambda^2$; las celdas
+experimentales quedan para ser completadas con la salida de los programas.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Medidas estadísticas experimentales y teóricas según la tasa $\lambda$ en Python.}
+  \label{tab:medidas}
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    $\lambda$ & \makecell{\textbf{Media}\\\textbf{teórica}} &
+    \makecell{\textbf{Media}\\\textbf{experimental}} &
+    \makecell{\textbf{Varianza}\\\textbf{teórica}} &
+    \makecell{\textbf{Varianza}\\\textbf{experimental}} \\ \hline
+    0.5 & 2.00 & 1.98771858 & 4.00 & 4.06472271 \\ \hline
+    1.0 & 1.00 & 0.99385929 & 1.00 & 1.01618068 \\ \hline
+    2.0 & 0.50 & 0.49692965 & 0.25 & 0.25404517 \\ \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Medidas estadísticas experimentales y teóricas según la tasa $\lambda$ en Java.}
+  \label{tab:medidas}
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    $\lambda$ & \makecell{\textbf{Media}\\\textbf{teórica}} &
+    \makecell{\textbf{Media}\\\textbf{experimental}} &
+    \makecell{\textbf{Varianza}\\\textbf{teórica}} &
+    \makecell{\textbf{Varianza}\\\textbf{experimental}} \\ \hline
+    0.5 & 2.00 & 2.01135849 & 4.00 & 3.96246161 \\ \hline
+    1.0 & 1.00 & 1.00567924 & 1.00 & 0.99061540 \\ \hline
+    2.0 & 0.50 & 0.50283962 & 0.25 & 0.25404517 \\ \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+\section{Análisis de Resultados}
+
+En la figura~\ref{fig:uniforme}, las alturas de las barras fluctúan alrededor de la densidad teórica igual a 1, como se espera para una muestra de $10\,000$ valores de $U(0,1)$. Al aplicar la Transformada Inversa, el histograma exponencial de la figura~\ref{fig:exponencial} presenta su mayor concentración cerca de cero y una cola hacia la derecha, en concordancia con la densidad teórica para $\lambda=0{,}5$. En la figura~\ref{fig:comparacion}, las tasas más altas concentran más valores cerca de cero y reducen la dispersión.
+
+Las medias experimentales siguieron la reducción teórica de $2$ a $1$ y luego a $0{,}5$. Para las tres tasas, su desviación relativa fue aproximadamente del 0,61~\% en Python y del 0,57~\% en Java. Las varianzas también siguieron la tendencia decreciente de los valores teóricos $4$, $1$ y $0{,}25$. Las diferencias en las estimaciones son esperables con muestras finitas y secuencias pseudoaleatorias distintas entre los lenguajes.
+
+En el cuadro de Java, la varianza para $\lambda=2$ figura como $0{,}25404517$, el mismo valor registrado en Python. Como cada programa reutilizó su muestra uniforme, al pasar de $\lambda=1$ a $\lambda=2$ cada valor generado se reduce a la mitad y su varianza se divide entre cuatro. La varianza de Java para $\lambda=1$ ($0{,}99061540$) implica un valor de $0{,}24765385$ para $\lambda=2$. Esta discrepancia requiere cotejar la celda con la salida original del programa.
+
+\section{Preguntas de Control}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.9cm,topsep=0.2em]
+  \item ¿Por qué es necesario generar primero números aleatorios uniformes para aplicar el
+        método de la Transformada Inversa?
+
+        El método de la Transformada Inversa se basa en la propiedad de que si $U$ es una variable aleatoria con distribución uniforme en el intervalo $[]$ ($U \sim \text{Uniforme}(0,1)$), la variable aleatoria transformada $X = F_X^{-1}(U)$ posee exactamente la función de distribución acumulada (CDF) deseada $F_X(x)$ \cite{kelton2021simio, probability2024foundations}. Dado que para cualquier valor $w \in$ la probabilidad $P(U \le w) = w$, se cumple que $P(X \le x) = P(F_X^{-1}(U) \le x) = P(U \le F_X(x)) = F_X(x)$ \cite{kelton2021simio}. Por ello, los números aleatorios uniformes $U(0,1)$ constituyen la materia prima continua indispensable que posteriormente se ``deforma'' mediante la función inversa de la distribución de interés \cite{kelton2021simio}.
+
+  \item ¿Qué relación existe entre la función de distribución acumulada y su función inversa?
+
+        La función de distribución acumulada (CDF), $F_X(x) = P(X \le x)$, mapea los valores del dominio de la variable aleatoria $X$ hacia el intervalo de probabilidad $[1]$ \cite{kelton2021simio, probability2024foundations}. Su función inversa (o función de cuantiles), $F_X^{-1}(u) = \inf\{x \in \mathbb{R} : F_X(x) \ge u\}$, realiza la operación recíproca: toma un valor de probabilidad $u \in$ y devuelve el cuantil $x$ correspondiente en el dominio de la variable \cite{kelton2021simio, probability2024foundations}. Ambas cumplen la relación funcional $F_X(F_X^{-1}(u)) = u$ para distribuciones continuas, permitiendo mapear una probabilidad uniforme directamente al cuantil de la variable objetivo \cite{kelton2021simio}.
+
+  \item ¿Por qué la distribución exponencial presenta una mayor concentración de valores
+        cerca de cero?
+
+        Su función de densidad de probabilidad, dada por $f(t) = \lambda e^{-\lambda t}$ para $t \ge 0$, es una función estrictamente decreciente cuyo punto máximo se ubica en el origen ($f(0) = \lambda$), decayendo de manera exponencial a medida que $t$ se incrementa \cite{probability2024foundations, kelton2021simio}. Su moda es cero, lo que significa que los eventos o tiempos más cortos poseen la mayor densidad de probabilidad, mientras que la probabilidad de observar valores grandes disminuye rápidamente siguiendo la función de supervivencia $P(T > t) = e^{-\lambda t}$ \cite{probability2024foundations, kelton2021simio}.
+
+  \item ¿Qué sucede con la media y la varianza cuando aumenta el parámetro $\lambda$?
+
+        Para una distribución exponencial con parámetro de tasa $\lambda > 0$, el valor esperado es $E[X] = \frac{1}{\lambda}$ y la varianza es $\text{Var}(X) = \frac{1}{\lambda^2}$ \cite{probability2024foundations}. Por consiguiente, a medida que el parámetro $\lambda$ aumenta, tanto la media como la varianza disminuyen de forma inversamente proporcional a $\lambda$ y $\lambda^2$ respectivamente, haciendo que los tiempos observados sean más cortos en promedio y presenten menor dispersión o variabilidad \cite{probability2024foundations, kelton2021simio}.
+
+  \item ¿Por qué existen diferencias entre las medidas estadísticas experimentales y las
+        teóricas?
+
+        Las discrepancias entre los resultados simulados y los analíticos se deben a tres factores principales \cite{kelton2021simio}:
+        \begin{enumerate}[label=\alph*)]
+            \item \textbf{Error de muestreo (\textit{sampling error})}: La teoría matemática calcula valores esperados exactos sobre horizontes infinitos, mientras que la simulación produce estimaciones estocásticas basadas en muestras finitas de números pseudoaleatorios \cite{kelton2021simio, heather2025reproducible}.
+            \item \textbf{Sesgo del estado transitorio inicial (\textit{initial transient bias})}: Las simulaciones suelen iniciar en un estado ``vacío e inactivo'' (\textit{empty and idle}), lo que sesga los promedios hacia abajo si no se implementa un período de calentamiento (\textit{warm-up period}) \cite{kelton2021simio, heather2025reproducible}.
+            \item \textbf{Autocorrelación muestral}: A diferencia de las muestras independientes de la teoría clásica, las observaciones consecutivas en una simulación de colas están correlacionadas en el tiempo, alterando la varianza observada \cite{kelton2021simio}.
+        \end{enumerate}
+
+  \item ¿Qué ventajas ofrece el método de la Transformada Inversa frente a la generación
+        directa de variables aleatorias?
+
+        El método de la Transformada Inversa proporciona importantes ventajas metodológicas \cite{kelton2021simio, probability2024foundations}:
+        \begin{enumerate}[label=\alph*)]
+            \item \textbf{Preservación de la monotonía y sincronización aleatoria}: Mantiene un mapeo monótono directo $1:1$ entre el número aleatorio $U$ y el valor generado $X$. Esto facilita la aplicación de técnicas de reducción de varianza mediante números aleatorios comunes (\textit{common random numbers}) al comparar escenarios \cite{kelton2021simio}.
+            \item \textbf{Eficiencia sin rechazo de muestras}: Produce exactamente un valor generado por cada número aleatorio $U$, a diferencia de los métodos de aceptación y rechazo que pueden desperdiciar evaluaciones de números aleatorios \cite{kelton2021simio}.
+            \item \textbf{Muestreo directo de distribuciones truncadas y cuantiles}: Permite acotar fácilmente la generación a un rango de probabilidad $[a,b]$ específico invirtiendo los límites dentro de $F_X^{-1}$ \cite{kelton2021simio}.
+        \end{enumerate}
+
+  \item ¿En qué situaciones reales podría utilizarse una distribución exponencial para
+        modelar tiempos de espera?
+
+        La distribución exponencial es ideal para modelar procesos en tiempo continuo caracterizados por eventos independientes que suceden a una tasa constante y que cumplen con la propiedad de falta de memoria (\textit{memoryless property}) \cite{probability2024foundations, kelton2021simio}. Sus aplicaciones reales incluyen \cite{probability2024foundations, kelton2021simio, netlogo2024manual}:
+        \begin{itemize}
+            \item \textbf{Tiempos entre llegadas de usuarios/clientes}: Arribos de pacientes a centros sanitarios de urgencia, llamadas a centros de soporte (\textit{help centers}) o solicitudes a servidores informáticos \cite{probability2024foundations, kelton2021simio}.
+            \item \textbf{Tiempos de servicio en estaciones de espera}: Duración de atención en ventanillas o servidores cuando el tiempo restante de servicio no depende del tiempo que el usuario ya ha permanecido en atención \cite{kelton2021simio, netlogo2024manual}.
+            \item \textbf{Física y fallas de equipos}: Tiempo hasta la primera desintegración o emisión radiactiva registrada por un contador Geiger, o el tiempo hasta la ocurrencia imprevista de una falla en sistemas de ingeniería \cite{probability2024foundations}.
+        \end{itemize}
+\end{enumerate}
+
+
+\section{Conclusiones}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em,topsep=0.15em]
+  \item Se implementó la Transformada Inversa en Python y Java y se generaron $10\,000$ observaciones exponenciales por cada tasa a partir de una muestra uniforme en cada lenguaje. Los histogramas de Python reprodujeron la forma decreciente esperada para la distribución exponencial.
+  \item Se comprobó el efecto de la tasa $\lambda$ en las muestras. Al duplicarla, la media se redujo aproximadamente a la mitad y las observaciones se concentraron más cerca de cero. La relación teórica establece que la varianza se reduce a la cuarta parte al duplicar la tasa.
+  \item Las medias empíricas de ambas implementaciones difirieron menos del 1~\% de sus valores teóricos. La comprobación de las varianzas permitió identificar una discrepancia en el dato de Java para $\lambda=2$, cuya verificación quedó pendiente.
+\end{enumerate}
+
+\section{Recomendaciones}
+
+Registrar la semilla y el lenguaje utilizado al guardar los resultados. Para explorar
+la variabilidad entre ejecuciones, repetir el experimento con otras semillas sin cambiar
+los intervalos de los histogramas dentro de cada comparación.
+
+\section{Bibliografía / Referencias}
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\section{Anexos}
+
+\subsection*{A.1 Ejecución de los programas}
+
+Los siguientes comandos se ejecutan desde la raíz del proyecto (el directorio que contiene
+\texttt{simulaciones/} y \texttt{reporte\_tecnico\_APE\_Computacion/}). Requieren Python 3.10
+o superior y JDK 17 o superior.
+
+Instalación de las dependencias de Python (una sola vez):
+\begin{verbatim}
+python3 -m pip install numpy matplotlib
+\end{verbatim}
+
+Versión Python (genera las figuras PNG del reporte):
+\begin{verbatim}
+python3 simulaciones/python/simulacion.py \
+    reporte_tecnico_APE_Computacion/graficos
+\end{verbatim}
+
+Versión Java (genera los gráficos SVG en \texttt{graficos-java}):
+\begin{verbatim}
+mkdir -p build/java
+javac --release 17 -d build/java simulaciones/java/*.java
+java -cp build/java Simulacion
+\end{verbatim}
+
+\subsection*{A.2 Salidas generadas}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em,topsep=0.15em]
+  \item \texttt{graficos/uniforme.png}: histograma de la muestra uniforme.
+  \item \texttt{graficos/exponencial.png}: histograma exponencial para $\lambda = 0.5$ con su
+        densidad teórica.
+  \item \texttt{graficos/comparacion\_lambda.png}: comparación de las tres tasas.
+  \item \texttt{graficos-java/}: los tres gráficos equivalentes en formato SVG, generados por
+        el programa Java.
+  \item Salida por consola: tamaño de las muestras, primeros diez pares $(U, X)$ y, por cada
+        tasa, media y varianza experimentales, teóricas y errores porcentuales. Esa salida
+        alimenta las celdas experimentales de la tabla~\ref{tab:medidas}.
+\end{itemize}
+
+\section{Declaración de uso de inteligencia artificial}
+
+Se utilizó un asistente de IA de OpenAI para adaptar la plantilla LaTeX a la guía de la
+práctica 008, implementar las simulaciones en Java y Python y generar los gráficos del
+informe. El estudiante quedó a cargo de completar las celdas experimentales de la tabla,
+responder las preguntas de control y redactar el análisis de resultados y las conclusiones.
+
+\textbf{Prompt utilizado (transcripción literal):}
+\begin{quote}
+Lee la guia de practica que esta en esta ruta, es el pdf llamado ape\_guia simulacion semana 8 (Repaired).pdf, necesito que llenes la plantilla de lateX que esta en la ruta reporte\_tecnico\_APE\_Computacion/ que esta dentro de este directorio. Necesito que construyas las simulaciones en java y en python, mantenlo simple pero con una estructura de codigo organizada. Dejame a mi para responder la seccion de resultados (la tabla), preguntas de control, conclusiones y analisis de resultados
+\end{quote}
+
+\end{document}
