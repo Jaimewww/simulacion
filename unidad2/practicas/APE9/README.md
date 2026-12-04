@@ -3,7 +3,7 @@
 Práctica de **Simulación**, ciclo 5, unidad 2 de la carrera de Computación (UNL). El objetivo es generar variables aleatorias con el método de aceptación-rechazo de Von Neumann y comparar la eficiencia experimental con la teórica. La práctica se implementó en **Java** y **Python**, con el patrón modelo–vista–controlador (MVC).
 
 - [Guía de la práctica (PDF)](ape_guia%20simulacion%20semana%209.pdf)
-- [Reporte técnico (LaTeX)](reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.tex)
+- [Informe técnico (PDF)](reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.pdf) · [Fuente LaTeX](reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.tex)
 
 ## 1. Reproducir las simulaciones
 
@@ -70,14 +70,14 @@ La semilla inicial es `42` en ambos lenguajes. Permite repetir la salida de cada
 | Controlador | `controller/SimulationController.java`: ejecuta el muestreo y coordina las corridas. | `controller.py`: coordina las corridas y solicita las gráficas. |
 | Entrada | `cli/Main.java` | `main.py` |
 
-## 4. Completar y compilar el reporte
+## 4. Recompilar el informe
 
-1. Completá tu nombre, las tablas con los valores de la ejecución, el análisis de resultados, las respuestas a las preguntas de control y las conclusiones. La declaración de uso de IA está al final del `.tex`.
-2. Si vas a actualizar las imágenes del reporte, copiá los dos PNG de la distribución que querés mostrar desde `simulacion_python/plots/` a `reporte_tecnico_APE_Computacion/figures/`. Regenerar las gráficas no reemplaza automáticamente las copias del reporte.
-3. Para compilar en local con una instalación de LaTeX que incluya `pdflatex` y los paquetes de la plantilla, ejecutá:
+Para compilar en **Overleaf**, subí `reporte_tecnico_overleaf.tex`, `referencias.bib`, `reporte_tecnico_overleaf_logo.png` y la carpeta `figures/` desde `reporte_tecnico_APE_Computacion/`. Seleccioná `reporte_tecnico_overleaf.tex` como documento principal. Los anexos enlazan al código en GitHub: no hace falta subir archivos `.java` ni `.py` a Overleaf.
 
-   ```bash
-   ( cd reporte_tecnico_APE_Computacion && pdflatex -halt-on-error reporte_tecnico_overleaf.tex )
-   ```
+Para compilar en local con Tectonic:
 
-   El reporte usa el logo, `figures/` y los fuentes de Java y Python para los anexos. Si preferís **Overleaf**, subí el contenido de `reporte_tecnico_APE_Computacion/` junto con las carpetas `simulacion_java/` y `simulacion_python/` en la raíz del proyecto de Overleaf (solo necesitás los fuentes). En esa copia del `.tex`, quitá el prefijo `../` de las rutas de `\lstinputlisting` y seleccioná `reporte_tecnico_overleaf.tex` como documento principal. Subir solo la carpeta del reporte deja los anexos sin sus archivos fuente.
+```bash
+( cd reporte_tecnico_APE_Computacion && tectonic reporte_tecnico_overleaf.tex )
+```
+
+Si querés actualizar las imágenes, copiá los PNG de la distribución elegida desde `simulacion_python/plots/` a `reporte_tecnico_APE_Computacion/figures/`. Regenerar las gráficas no reemplaza automáticamente las copias del informe.

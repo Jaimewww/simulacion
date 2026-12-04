@@ -119,4 +119,5 @@ candidatos; Python también genera los gráficos.
 
 [Instrucciones y código](unidad2/practicas/APE9/README.md) ·
 [Guía de práctica (PDF)](unidad2/practicas/APE9/ape_guia%20simulacion%20semana%209.pdf) ·
-[Plantilla del informe (LaTeX)](unidad2/practicas/APE9/reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.tex)
+[Informe técnico (PDF)](unidad2/practicas/APE9/reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.pdf) ·
+[Fuente LaTeX](unidad2/practicas/APE9/reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.tex)
