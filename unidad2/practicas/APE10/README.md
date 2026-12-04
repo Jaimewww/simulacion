@@ -87,19 +87,24 @@ python -m unittest discover -v      # ejecuta las pruebas
 
 ## 6. Resultados de la ejecución con semilla 12345
 
-| Distribución | Media teórica | Media experimental | Varianza teórica | Varianza experimental | Desv. est. teórica | Desv. est. experimental | Aceptación exp. / teór. |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Uniforme(0, 1) | 0.5000 | 0.4959 | 0.0833 | 0.0820 | 0.2887 | 0.2863 | no aplica |
-| Beta(2, 3) | 0.4000 | 0.3981 | 0.0400 | 0.0391 | 0.2000 | 0.1978 | 49.47 % / 50 % |
-| Triangular(0, 0.5, 1) | 0.5000 | 0.4963 | 0.0417 | 0.0430 | 0.2041 | 0.2075 | 49.20 % / 50 % |
-| Exponencial(escala 2) | 2.0000 | 1.9894 | 4.0000 | 3.9675 | 2.0000 | 1.9919 | no aplica |
-| Erlang(forma 3, escala 2) | 6.0000 | 5.9722 | 12.0000 | 12.1284 | 3.4641 | 3.4826 | no aplica |
-| Gamma(forma 2.5, escala 2) | 5.0000 | 4.9894 | 10.0000 | 9.6958 | 3.1623 | 3.1138 | no aplica |
-| Poisson(media 4) | 4.0000 | 4.0129 | 4.0000 | 3.9611 | 2.0000 | 1.9903 | no aplica |
-| Johnson SU(a 1, b 2) | -0.5905 | -0.5848 | 0.4234 | 0.4102 | 0.6507 | 0.6405 | no aplica |
-| Normal(0, 1) | 0.0000 | -0.0066 | 1.0000 | 1.0136 | 1.0000 | 1.0068 | no aplica |
+| Distribución | Media teórica | Media experimental | Varianza teórica | Varianza experimental | Desv. est. teórica | Desv. est. experimental | Propuestas | Aceptación exp. / teór. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniforme(0, 1) | 0.5000 | 0.4959 | 0.0833 | 0.0820 | 0.2887 | 0.2863 | 10 000 | no aplica |
+| Beta(2, 3) | 0.4000 | 0.3981 | 0.0400 | 0.0391 | 0.2000 | 0.1978 | 20 214 | 49.47 % / 50 % |
+| Triangular(0, 0.5, 1) | 0.5000 | 0.4963 | 0.0417 | 0.0430 | 0.2041 | 0.2075 | 20 326 | 49.20 % / 50 % |
+| Exponencial(escala 2) | 2.0000 | 1.9894 | 4.0000 | 3.9675 | 2.0000 | 1.9919 | 10 000 | no aplica |
+| Erlang(forma 3, escala 2) | 6.0000 | 5.9722 | 12.0000 | 12.1284 | 3.4641 | 3.4826 | 10 000 | no aplica |
+| Gamma(forma 2.5, escala 2) | 5.0000 | 4.9894 | 10.0000 | 9.6958 | 3.1623 | 3.1138 | 10 000 | no aplica |
+| Poisson(media 4) | 4.0000 | 4.0129 | 4.0000 | 3.9611 | 2.0000 | 1.9903 | 10 000 | no aplica |
+| Johnson SU(a 1, b 2) | -0.5905 | -0.5848 | 0.4234 | 0.4102 | 0.6507 | 0.6405 | 10 000 | no aplica |
+| Normal(0, 1) | 0.0000 | -0.0066 | 1.0000 | 1.0136 | 1.0000 | 1.0068 | 10 000 | no aplica |
 
-La tabla completa, con las nueve columnas, está en
+La columna **Propuestas** indica cuántas extracciones del generador fueron necesarias
+para reunir las 10 000 muestras aceptadas: en Beta y Triangular es el número de
+intentos de la aceptación-rechazo y en el resto coincide con el tamaño de la muestra,
+porque no se descarta ninguna propuesta.
+
+La tabla completa, con las diez columnas, está en
 [`resultados/resultados.csv`](resultados/resultados.csv). Los gráficos están en
 `resultados/graficos/`: cada uno incluye el histograma normalizado (o las frecuencias
 relativas en Poisson), la densidad o masa teórica, la media experimental y la media
