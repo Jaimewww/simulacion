@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{helvet}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{
+  a4paper,
+  left=3.0cm,
+  right=3.0cm,
+  top=2.35cm,
+  bottom=2.35cm,
+  headheight=1.9cm,
+  headsep=0.45cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=1.35cm]{reporte_tecnico_overleaf_logo.png}}
+\fancyhead[R]{\vspace{0.1cm}\small FEIRNNR - Carrera de Computación}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\headrule}{%
+  {\color{gray!65}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}%
+}
+\makeatother
+
+\titleformat{\section}
+  {\bfseries\fontsize{15}{17}\selectfont}
+  {\thesection.}{0.8em}{}
+\titlespacing*{\section}{0pt}{0.7ex}{0.2ex}
+
+\lstdefinestyle{javastyle}{
+  language=Java,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{orange!80!black},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  captionpos=b
+}
+\lstdefinestyle{pystyle}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{orange!80!black},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  captionpos=b
+}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\vspace*{0.15cm}
+
+\begin{center}
+{\bfseries\fontsize{23}{26}\selectfont
+Reporte Técnico de Actividades\\
+Práctico-Experimentales Nro. 009\par}
+\end{center}
+
+\section{Datos de Identificación del Estudiante y la Práctica}
+
+\noindent
+\begin{tabularx}{\textwidth}{|L{0.43\textwidth}|Y|}
+\hline
+\textbf{Nombre del estudiante(s)} & (colocar su nombre completo) \\ \hline
+\textbf{Asignatura} & Simulación \\ \hline
+\textbf{Ciclo} & 5 \\ \hline
+\textbf{Unidad} & U2: Generación de números pseudoaleatorios y generación de variables aleatorias \\ \hline
+\textbf{Resultado de aprendizaje de la unidad} & R2. Interpreta los resultados de una Simulación, bajo los principios de solidaridad, transparencia, responsabilidad y honestidad. \\ \hline
+\textbf{Práctica Nro.} & 09 \\ \hline
+\textbf{Título de la Práctica} & Generación de variables aleatorias mediante el método de aceptación-rechazo de Von Neumann \\ \hline
+\textbf{Nombre del Docente} & José O. Guamán Q. \\ \hline
+\textbf{Fecha} & 26 de noviembre de 2026 -- 27 de noviembre de 2026 \\ \hline
+\textbf{Horario} & Jueves 10h30 -- 11h30\\Viernes 07h30 -- 09h30 \\ \hline
+\textbf{Lugar} & Aula \\ \hline
+\textbf{Tiempo planificado en el Sílabo} & 3 horas \\ \hline
+\end{tabularx}
+
+\section{Objetivo(s) de la Práctica}
+
+\begin{itemize}
+  \item Implementar y analizar el método de aceptación-rechazo de Von Neumann para generar variables aleatorias que sigan una distribución de probabilidad objetivo, utilizando distribuciones propuestas y herramientas computacionales en Python.
+\end{itemize}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Comprender los fundamentos matemáticos del método de aceptación-rechazo y sus condiciones de aplicación.
+  \item Implementar el algoritmo de aceptación-rechazo mediante Python.
+  \item Generar muestras aleatorias a partir de una distribución objetivo utilizando una distribución propuesta.
+  \item Visualizar gráficamente los valores aceptados y rechazados.
+  \item Calcular e interpretar la eficiencia del algoritmo.
+  \item Analizar cómo influye la elección de la distribución propuesta en el rendimiento del método.
+\end{enumerate}
+
+\section{Materiales, Reactivos, Equipos y Herramientas}
+
+\begin{itemize}
+  \item Computador.
+  \item Python 3.x (Jupyter Notebook / Google Colab o entorno local).
+  \item Java (JDK), compilado y ejecutado desde la línea de comandos como segunda implementación comparativa.
+  \item Entorno de desarrollo integrado (VS Code / IntelliJ IDEA).
+  \item Generador de números pseudoaleatorios del lenguaje (\texttt{random.Random} de Python y \texttt{java.util.Random} de Java).
+  \item NumPy: generación de números aleatorios y operaciones numéricas.
+  \item Matplotlib: representación gráfica de resultados.
+  \item SciPy: funciones estadísticas y distribuciones de probabilidad.
+\end{itemize}
+
+\section{Procedimiento / Metodología Ejecutada}
+
+El desarrollo se estructuró siguiendo el patrón de arquitectura \textbf{Model--View--Controller (MVC)}, tanto en Java como en Python, con la misma semilla pseudoaleatoria (42) para que ambas implementaciones sean comparables:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Modelo:} define la distribución objetivo $f(x)$ y su constante de aceptación $M$; encapsula el algoritmo de Von Neumann: para cada candidato genera $X \sim U(0,1)$ y $U \sim U(0,1)$, y acepta $X$ si $U \le f(X)/(M \cdot g(X))$; con $g(x) = 1$ queda $U \le f(X)/M$.
+  \item \textbf{Vista:} presenta por consola la tabla de $N$, aceptados, rechazados y eficiencia; en Python además genera la gráfica de la curva objetivo con los puntos aceptados/rechazados y el histograma de valores aceptados usando Matplotlib.
+  \item \textbf{Controlador:} orquesta las corridas con $N = 1000$, $5000$ y $10000$ para la distribución $f(x) = 2x$ ($M = 2$), ejecuta la actividad complementaria con $f(x) = 3x^2$ ($M = 3$) y solicita el cálculo de la eficiencia $E = (N_A/N_G) \times 100$ para compararla con la eficiencia teórica $E_T = (1/M) \times 100$.
+\end{enumerate}
+
+\subsection{Estructura del código}
+
+\begin{itemize}
+  \item \textbf{Java} (\texttt{simulacion\_java/src}): \texttt{model/} (\texttt{Distribution}, \texttt{TargetDistribution2x}, \texttt{TargetDistribution3x2}, \texttt{SimulationResult}), \texttt{view/} (\texttt{ConsoleView}), \texttt{controller/} (\texttt{SimulationController}) y \texttt{cli/} (\texttt{Main}).
+  \item \textbf{Python} (\texttt{simulacion\_python}): \texttt{model.py}, \texttt{view.py}, \texttt{controller.py} y \texttt{main.py}. Las gráficas se guardan en \texttt{plots/}.
+\end{itemize}
+
+\subsection{Algoritmo implementado}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Definir el número de candidatos $N$.
+  \item Definir la constante $M$ (2 para $f(x) = 2x$; 3 para $f(x) = 3x^2$).
+  \item Inicializar contadores de aceptados y rechazados.
+  \item Repetir $N$ veces: generar $X$ y $U \sim U(0,1)$; calcular $R = f(X)/(M \cdot g(X))$; si $U \le R$, aceptar el candidato, si no, rechazarlo.
+  \item Calcular la eficiencia experimental $E = (\text{aceptados}/N) \times 100$.
+  \item Mostrar los resultados y generar las gráficas.
+\end{enumerate}
+
+\section{Resultados}
+
+\subsection{Distribución principal: $f(x) = 2x$, constante $M = 2$, eficiencia teórica $E_T = 50\%$}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{N de candidatos} & \textbf{Aceptados} & \textbf{Rechazados} & \textbf{Eficiencia (\%)} \\ \hline
+1\,000  &  &  &  \\ \hline
+5\,000  &  &  &  \\ \hline
+10\,000 &  &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Actividad complementaria: $f(x) = 3x^2$, constante $M = 3$, eficiencia teórica $E_T = 33{,}33\%$}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{N de candidatos} & \textbf{Aceptados} & \textbf{Rechazados} & \textbf{Eficiencia (\%)} \\ \hline
+1\,000  &  &  &  \\ \hline
+5\,000  &  &  &  \\ \hline
+10\,000 &  &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Gráficas}
+
+Las gráficas de la curva de aceptación-rechazo y el histograma se generaron con la implementación en Python:
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/aceptacion_rechazo_curva.png}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/histograma_aceptados.png}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Análisis de resultados:} \hfill (redactar el análisis comparando la eficiencia experimental con la eficiencia teórica de $50\%$ y el efecto del incremento de $N$)
+\end{itemize}
+
+\newpage
+
+\section{Preguntas de Control}
+
+\begin{enumerate}[label=\arabic*.]
+  \item ¿Cuál es el fundamento matemático del método de aceptación-rechazo de Von Neumann?
+
+  \vspace{2.4em}
+
+  \item ¿Por qué es necesario utilizar una constante $M$ para aplicar este método?
+
+  \vspace{2.4em}
+
+  \item ¿Qué representa la variable aleatoria uniforme $U$ en el algoritmo?
+
+  \vspace{2.4em}
+
+  \item ¿Por qué algunos candidatos generados son rechazados?
+
+  \vspace{2.4em}
+
+  \item ¿Qué relación existe entre la constante $M$ y la eficiencia del algoritmo?
+
+  \vspace{2.4em}
+
+  \item ¿Qué consecuencias tiene seleccionar una distribución propuesta muy diferente de la distribución objetivo?
+
+  \vspace{2.4em}
+
+  \item ¿Qué sucede con la precisión de los resultados cuando se incrementa el número de muestras?
+
+  \vspace{2.4em}
+
+  \item ¿En qué situaciones resulta conveniente utilizar aceptación-rechazo en lugar del método de la transformada inversa?
+
+  \vspace{2.4em}
+\end{enumerate}
+
+\section{Conclusiones}
+
+\hfill (redactar conclusiones vinculadas con el objetivo de la práctica)
+
+\section{Recomendaciones}
+
+\begin{itemize}
+  \item Fijar la semilla del generador pseudoaleatorio al ejecutar las corridas, tal como se hizo en ambas implementaciones, para que los experimentos sean reproducibles y comparables entre Java y Python.
+  \item Automatizar el cálculo del error absoluto entre la eficiencia experimental y la teórica ($E_T = 1/M$) para cuantificar la calidad de la estimación con distintos valores de $N$.
+  \item Al extender el método a otras distribuciones objetivo, verificar que $f(x) \le M \cdot g(x)$ en todo el dominio antes de ejecutar el algoritmo; de lo contrario, la aceptación no produjo una muestra válida de la distribución objetivo.
+\end{itemize}
+
+\section{Bibliografía / Referencias}
+
+\begin{enumerate}[label={[\arabic*]}]
+  \item J. Guamán, ``Diapositivas semana 9: Generación de variables aleatorias mediante el método de aceptación-rechazo de Von Neumann,'' Universidad Nacional de Loja, 2026.
+  \item L. Devroye, \emph{Non-Uniform Random Variate Generation}. New York, NY, USA: Springer-Verlag, 1986.
+  \item R. M. Gray, \emph{Probability, Random Processes, and Statistical Analysis: Applications to Communications, Signal Processing, Queueing Theory and Mathematical Finance}, 2nd ed. Cambridge, U.K.: Cambridge Univ. Press, 2017.
+  \item NumPy Developers, ``NumPy v2.x Documentation,'' 2024. [En línea]. Disponible: \url{https://numpy.org/doc/}
+  \item J. D. Hunter, ``Matplotlib: A 2D Graphics Environment,'' \emph{Comput. Sci. Eng.}, vol. 9, no. 3, pp. 90--95, 2007.
+\end{enumerate}
+
+\section{Anexos}
+
+\subsection{Comandos de ejecución}
+
+\begin{itemize}
+  \item \textbf{Java (consola, desde \texttt{simulacion\_java}):}
+\begin{quote}
+\texttt{javac -d out \$(find src -name '*.java')}\\
+\texttt{java -cp out cli.Main}
+\end{quote}
+  \item \textbf{Python (o ejecutar en Google Colab):}
+\begin{quote}
+\texttt{cd simulacion\_python}\\
+\texttt{python3 main.py}
+\end{quote}
+\end{itemize}
+
+\subsection{Código fuente Java}
+
+\lstinputlisting[style=javastyle, caption={\texttt{simulacion\_java/src/model/Distribution.java}}]{../simulacion_java/src/model/Distribution.java}
+\lstinputlisting[style=javastyle, caption={\texttt{simulacion\_java/src/model/TargetDistribution2x.java}}]{../simulacion_java/src/model/TargetDistribution2x.java}
+\lstinputlisting[style=javastyle, caption={\texttt{simulacion\_java/src/model/TargetDistribution3x2.java}}]{../simulacion_java/src/model/TargetDistribution3x2.java}
+\lstinputlisting[style=javastyle, caption={\texttt{simulacion\_java/src/model/SimulationResult.java}}]{../simulacion_java/src/model/SimulationResult.java}
+\lstinputlisting[style=javastyle, caption={\texttt{simulacion\_java/src/view/ConsoleView.java}}]{../simulacion_java/src/view/ConsoleView.java}
+\lstinputlisting[style=javastyle, caption={\texttt{simulacion\_java/src/controller/SimulationController.java}}]{../simulacion_java/src/controller/SimulationController.java}
+\lstinputlisting[style=javastyle, caption={\texttt{simulacion\_java/src/cli/Main.java}}]{../simulacion_java/src/cli/Main.java}
+
+\subsection{Código fuente Python}
+
+\lstinputlisting[style=pystyle, caption={\texttt{simulacion\_python/model.py}}]{../simulacion_python/model.py}
+\lstinputlisting[style=pystyle, caption={\texttt{simulacion\_python/view.py}}]{../simulacion_python/view.py}
+\lstinputlisting[style=pystyle, caption={\texttt{simulacion\_python/controller.py}}]{../simulacion_python/controller.py}
+\lstinputlisting[style=pystyle, caption={\texttt{simulacion\_python/main.py}}]{../simulacion_python/main.py}
+
+\section{Declaración de uso de IA}
+
+Se declara que durante la elaboración de esta práctica se utilizó un asistente de inteligencia artificial (pi, agente de codificación) para las siguientes tareas: lectura de la guía de práctica PDF, redacción de las secciones descriptivas (datos, objetivos, materiales, procedimiento) del presente reporte técnico, y construcción de las simulaciones en Java y en Python siguiendo el patrón de arquitectura MVC, incluida la generación de las gráficas con Matplotlib. El estudiante revisó, ejecutó y verificó las simulaciones, y es responsable personal de las secciones de resultados (tabla con los datos capturados tras las corridas), las respuestas a las preguntas de control, las conclusiones y el análisis de resultados.
+
+\noindent\textbf{Prompt utilizado:}
+
+\begin{quote}
+``Lee la guía de práctica que está en esta ruta, es el pdf llamado ape\_guia simulacion semana 9.pdf, necesito que llenes la plantilla de LaTeX que está en la ruta reporte\_tecnico\_APE\_Computacion/ que está dentro de este directorio. Necesito que construyas las simulaciones en Java y en Python, mantenlo simple pero con una estructura de código organizada. Déjame a mí para responder la sección de resultados (la tabla), preguntas de control, conclusiones y análisis de resultados. Sigue el patrón MVC para programar las simulaciones. Al final del documento añade la declaración de uso de IA con el prompt utilizado.''
+\end{quote}
+
+\end{document}

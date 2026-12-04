@@ -14,6 +14,7 @@ Trabajos prácticos de la asignatura **Simulación** (5.º ciclo, FEIRNNR — Ca
 | `unidad2/practicas/APE6/` | APE 006 — Validación estadística de números pseudoaleatorios mediante Chi-cuadrado y Kolmogorov-Smirnov |
 | `unidad2/practicas/APE7/` | APE 007 — Estimación de resultados mediante el método de Monte Carlo |
 | `unidad2/practicas/APE8/` | APE 008 — Generación de variables aleatorias por transformada inversa |
+| `unidad2/practicas/APE9/` | APE 009 — Generación de variables aleatorias por aceptación-rechazo |
 
 ## APE 001 — Modelo de probabilidad de lluvia
 
@@ -108,3 +109,14 @@ media y la varianza empíricas con sus valores teóricos.
 
 [Instrucciones y código](unidad2/practicas/APE8/README.md) ·
 [Informe técnico (PDF)](unidad2/practicas/APE8/reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.pdf)
+
+## APE 009 — Aceptación-rechazo de Von Neumann
+
+Implementaciones en Java y Python con MVC. La práctica genera candidatos de una
+uniforme en `[0, 1]` para obtener muestras de `f(x) = 2x` y, como actividad
+complementaria, de `f(x) = 3x²`. Ambas versiones prueban 1 000, 5 000 y 10 000
+candidatos; Python también genera los gráficos.
+
+[Instrucciones y código](unidad2/practicas/APE9/README.md) ·
+[Guía de práctica (PDF)](unidad2/practicas/APE9/ape_guia%20simulacion%20semana%209.pdf) ·
+[Plantilla del informe (LaTeX)](unidad2/practicas/APE9/reporte_tecnico_APE_Computacion/reporte_tecnico_overleaf.tex)
