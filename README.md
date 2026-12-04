@@ -12,6 +12,7 @@ Trabajos prácticos de la asignatura **Simulación** (5.º ciclo, FEIRNNR — Ca
 | `unidad1/practicas/APE4/` | APE 004 — Modelo SIR en Java y NetLogo |
 | `unidad2/practicas/APE5/` | APE 005 — Implementación y análisis del Generador Congruencial Lineal en Python y Java |
 | `unidad2/practicas/APE6/` | APE 006 — Validación estadística de números pseudoaleatorios mediante Chi-cuadrado y Kolmogorov-Smirnov |
+| `unidad2/practicas/APE10/` | APE 010 — Análisis y generación computacional de distribuciones de probabilidad |
 
 ## APE 001 — Modelo de probabilidad de lluvia
 
@@ -87,3 +88,17 @@ propiedades, no demuestran aleatoriedad.
 Instrucciones, resultados y el PDF del reporte de cada práctica en su
 [`unidad2/practicas/APE5/README.md`](unidad2/practicas/APE5/README.md) y
 [`unidad2/practicas/APE6/README.md`](unidad2/practicas/APE6/README.md).
+
+## Unidad 2 — APE 010, distribuciones de probabilidad
+
+**APE 010** (`unidad2/practicas/APE10/`): 10 000 muestras de las nueve distribuciones de
+la guía (Uniforme, Beta, Erlang, Triangular, Exponencial, Gamma, Poisson, Johnson SU y
+Normal) con semilla `12345`, comparación de media, varianza y desviación estándar
+experimentales contra las teóricas de SciPy, y nueve gráficos con densidad o masa teórica
+y ambas medias. Beta y Triangular usan aceptación-rechazo con propuesta uniforme y
+`M = 2`: la aceptación observada (49,47 % y 49,20 %) queda frente al 50 % teórico.
+Organizado como paquete `simulacion/` con 76 pruebas, documentación por módulo y la tabla
+en `resultados/resultados.csv`.
+
+Instrucciones, resultados y reporte en
+[`unidad2/practicas/APE10/README.md`](unidad2/practicas/APE10/README.md).

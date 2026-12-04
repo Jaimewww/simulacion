@@ -1,0 +1,7 @@
+# Salidas regenerables con `python main.py` (la evidencia se versiona en resultados/)
+/resultados.csv
+/graficos/
+
+# Cachés de Python
+__pycache__/
+*.py[cod]
