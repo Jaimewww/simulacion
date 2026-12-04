@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{helvet}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{url}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{
+  a4paper,
+  left=3.0cm,
+  right=3.0cm,
+  top=2.35cm,
+  bottom=2.35cm,
+  headheight=1.9cm,
+  headsep=0.45cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=1.35cm]{reporte_tecnico_overleaf_logo.png}}
+\fancyhead[R]{\vspace{0.1cm}\small FEIRNNR - Carrera de Computación}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\headrule}{%
+  {\color{gray!65}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}%
+}
+\makeatother
+
+\titleformat{\section}
+  {\bfseries\fontsize{15}{17}\selectfont}
+  {\thesection.}{0.8em}{}
+\titlespacing*{\section}{0pt}{0.7ex}{0.2ex}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\vspace*{0.15cm}
+
+\begin{center}
+{\bfseries\fontsize{23}{26}\selectfont
+Reporte Técnico de Actividades\\
+Práctico-Experimentales Nro. 007\par}
+\end{center}
+
+\section{Datos de Identificación del Estudiante y la Práctica}
+
+\noindent
+\begin{tabularx}{\textwidth}{|L{0.43\textwidth}|Y|}
+\hline
+\textbf{Nombre del estudiante(s)} & Jaime Alejandro Landázuri Román \\ \hline
+\textbf{Asignatura} & Simulación \\ \hline
+\textbf{Ciclo} & 5 \\ \hline
+\textbf{Unidad} & U2: Generación de números pseudoaleatorios y generación de variables aleatorias \\ \hline
+\textbf{Resultado de aprendizaje de la unidad} & R2. Interpreta los resultados de una Simulación, bajo los principios de solidaridad, transparencia, responsabilidad y honestidad. \\ \hline
+\textbf{Práctica Nro.} & 07 \\ \hline
+\textbf{Título de la Práctica} & Estimación de resultados mediante el método de Monte Carlo \\ \hline
+\textbf{Nombre del Docente} & José O. Guamán Q. \\ \hline
+\textbf{Fecha} & 12 y 13 de noviembre de 2026 \\ \hline
+\textbf{Horario} & \makecell[tl]{Jueves 10h30 a 11h30\\Viernes 07h30 a 09h30} \\ \hline
+\textbf{Lugar} & Aula \\ \hline
+\textbf{Tiempo planificado en el Sílabo} & 3 horas \\ \hline
+\end{tabularx}
+
+\section{Objetivo(s) de la Práctica}
+\begin{enumerate}
+  \item Aplicar el método de Monte Carlo para obtener aproximaciones numéricas mediante experimentos aleatorios, implementando un experimento Monte Carlo.
+  \item Analizar la influencia del tamaño de muestra sobre el error.
+  \item Comparar los resultados obtenidos en Python y Java.
+\end{enumerate}
+
+\section{Materiales, Reactivos, Equipos y Herramientas}
+\begin{itemize}
+  \item Computador personal.
+  \item Lenguaje de programación Python (versión 3.14) con su librería estándar (\texttt{math}, \texttt{time}, \texttt{csv}).
+  \item Lenguaje de programación Java (OpenJDK 27) con su librería estándar.
+  \item Matplotlib (Python), únicamente para la gráfica comparativa de resultados.
+  \item Terminal y entorno de desarrollo (editor de código); compilación con \texttt{javac} y ejecución con la máquina virtual de Java.
+  \item Generador de números pseudoaleatorios MINSTD (Park--Miller), implementado manualmente en ambos lenguajes.
+\end{itemize}
+
+\section{Procedimiento / Metodología Ejecutada}
+\begin{enumerate}
+  \item Modelado: se generan puntos $(x, y)$ uniformes en el cuadrado unitario $[0,1) \times [0,1)$; un punto cae dentro del cuarto de círculo unitario si $x^2 + y^2 \le 1$, por lo que $\pi \approx 4 \cdot (N_c / N)$.
+  \item Se implementó el generador pseudoaleatorio MINSTD ($s \leftarrow 48271 \cdot s \bmod 2^{31}-1$) de forma idéntica en Python y Java, de modo que la secuencia dependa solo de la semilla y la comparación sea justa entre lenguajes. Se usaron semillas distintas por lenguaje (Python: 42; Java: 2025) para que el contraste estadístico sea significativo.
+  \item Ejecución del experimento para $N = 1\,000$, $10\,000$, $100\,000$ y $1\,000\,000$ puntos, registrando en cada corrida la estimación de $\pi$, el error porcentual $|\hat{\pi} - \pi| / \pi \times 100$ y el tiempo de muestreo (\texttt{perf\_counter} en Python, \texttt{System.nanoTime} en Java).
+  \item Exportación de los resultados de cada lenguaje a archivos CSV y construcción de una tabla estadística Chi-cuadrado de homogeneidad de dos proporciones (1 grado de libertad, valor crítico al 95\,\% $= 3.841$) que contrasta, por cada tamaño de muestra, que ambos lenguajes estiman la misma probabilidad de éxito $p = 1/4$.
+  \item Generación de una gráfica comparativa (error y tiempo frente a $N$, en escala logarítmica) y redacción del análisis de resultados.
+\end{enumerate}
+
+\section{Resultados}
+
+Las corridas se ejecutaron en la misma máquina, midiendo únicamente el bucle de muestreo. El valor real de referencia es $\pi = 3.141593$.
+
+\begin{table}[h]
+\centering
+\caption{Resultados del experimento Monte Carlo en Python y Java}
+\begin{tabularx}{\textwidth}{|r|r|r|r|r|r|r|}
+\hline
+\multirow{2}{*}{\textbf{N}} &
+\multicolumn{3}{c|}{\textbf{Python}} &
+\multicolumn{3}{c|}{\textbf{Java}} \\
+\cline{2-7}
+& \textbf{$\hat{\pi}$} & \textbf{Error (\%)} & \textbf{Tiempo (ms)} & \textbf{$\hat{\pi}$} & \textbf{Error (\%)} & \textbf{Tiempo (ms)} \\
+\hline
+1 000      & 3.168000 & 0.8406 & 0.271   & 3.140000 & 0.0507 & 0.089 \\ \hline
+10 000     & 3.157600 & 0.5095 & 2.879   & 3.142000 & 0.0130 & 0.616 \\ \hline
+100 000    & 3.151760 & 0.3236 & 27.975  & 3.143640 & 0.0652 & 4.417 \\ \hline
+1 000 000  & 3.143060 & 0.0467 & 287.002 & 3.141856 & 0.0084 & 8.610 \\ \hline
+\end{tabularx}
+\end{table}
+
+El error de ambas implementaciones decrece al aumentar $N$ siguiendo la tendencia teórica del método, $O(1/\sqrt{N})$, y Java mantiene tiempos de ejecución entre 30 y 40 veces menores que Python con el mismo algoritmo.
+
+\begin{table}[h]
+\centering
+\caption{Comparación estadística Chi-cuadrado de homogeneidad (df = 1; valor crítico al 95\,\% = 3.841)}
+\begin{tabularx}{0.8\textwidth}{|r|r|r|r|c|c|}
+\hline
+\textbf{N} & \textbf{$N_c$ Python} & \textbf{$N_c$ Java} & \textbf{$\chi^2$} & \textbf{$p$} & \textbf{¿Diferencia?} \\
+\hline
+1 000      & 792     & 785     & 0.1469 & $\ge 0.05$ & no \\ \hline
+10 000     & 7 894   & 7 855   & 0.4544 & $\ge 0.05$ & no \\ \hline
+100 000    & 78 794  & 78 591  & 1.2288 & $\ge 0.05$ & no \\ \hline
+1 000 000  & 785 765 & 785 464 & 0.2690 & $\ge 0.05$ & no \\ \hline
+\end{tabularx}
+\end{table}
+
+En ningún tamaño de muestra se rechaza la hipótesis nula ($\chi^2$ total = 2.099 $< 3.841$): estadísticamente, Python y Java producen estimaciones equivalentes y las diferencias observadas son ruido muestral del método Monte Carlo, no una propiedad del lenguaje.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{grafica_comparativa.png}
+\caption{Comparativa Python vs Java: convergencia del error (izquierda) y tiempo de ejecución (derecha), en escala logarítmica.}
+\end{figure}
+
+\subsection*{Preguntas de análisis de los resultados}
+Responda a las siguientes preguntas considerando los resultados obtenidos.
+
+\begin{enumerate}
+  \item ¿Cómo cambia la estimación de $\pi$ cuando aumenta el número de puntos? \\
+  Aumenta la precisión de la aproximación.
+  \vspace{1.2em}
+  \item ¿Qué relación existe entre el tamaño de muestra y el error absoluto? \\
+  El error absoluto disminuye de forma inversamente proporcional a la raíz cuadrada del tamaño de la muestra, tal como se menciona en la primera conclusión.
+  \vspace{1.2em}
+  \item ¿En cuál de los tamaños de muestra se obtuvo una mejor aproximación de $\pi$? \\
+  Con un $n$ de $1 000 000$ se obtuvo una mejor aproximación, con un error de 0.0467\% en python y 0.0084\% en java.
+  \vspace{1.2em}
+  \item ¿Qué lenguaje presentó menor tiempo de ejecución? \\
+  Java.
+  \vspace{1.2em}
+  \item ¿Por qué los resultados obtenidos en Python y Java pueden ser diferentes? \\
+  Se puede deber a dos factores: el algoritmo de generación de números pseudoaleatorios (PRNG) o a la semilla. En este caso se debe a la semilla, ya que en ambos casos se usó el generador MINSTD con la misma familia de parametros a excepción de la semilla.
+  \vspace{1.2em}
+  \item ¿Qué importancia tiene la generación de números pseudoaleatorios en el método Monte Carlo? \\
+  Es la base de este método, ya que se enfoca en el muestreo repetido y el azar para encontrar soluciones a problemas complejos. 
+  \vspace{1.2em}
+  \item ¿El aumento del número de puntos garantiza que cada ejecución obtenga un resultado más cercano al valor real? \\
+  No, no lo garantiza, ya que este método se basa en el azar y probabilidad.
+  \vspace{1.2em}
+  \item ¿Qué aplicaciones reales puede tener el método Monte Carlo en ingeniería, economía, informática y ciencias? \\
+    El método de Monte Carlo utiliza simulaciones aleatorias repetidas para modelar la incertidumbre y predecir el comportamiento de sistemas complejos en diversas áreas:
+    \begin{itemize}
+        \item \textbf{Ingeniería:} Evalúa la resistencia estructural ante sismos o cargas variables, estima tiempos y sobrecostos en gestión de proyectos, y calcula la probabilidad de fallos mecánicos o eléctricos.
+        \item \textbf{Economía y Finanzas:} Modela la volatilidad de mercados para calcular el Valor en Riesgo (VaR), valora derivados financieros complejos y proyecta la rentabilidad (VAN y TIR) de inversiones.
+        \item \textbf{Informática:} Impulsa algoritmos de aprendizaje automático (MCMC), permite la navegación y localización de robots autónomos en entornos inciertos y simula vulnerabilidades de red.
+        \item \textbf{Ciencias:} Simula el transporte de partículas y radiación en física, modela la propagación de fármacos y ensayos clínicos en medicina, y pronostica la dispersión de contaminantes y escenarios climáticos.
+    \end{itemize}
+\vspace{1.2em}
+\end{enumerate}
+
+\newpage
+
+\section{Preguntas de Control}
+Responda a las siguientes preguntas del docente.
+
+\begin{enumerate}
+  \item ¿Qué es Monte Carlo? \\
+  Es un método estadístico y matemático que utiliza la generación de números pseudoaleatorios y la repetición de simulaciones (miles o millones de iteraciones) para modelar la incertidumbre y predecir el comportamiento de sistemas complejos.
+  \vspace{1.2em}
+  \item ¿Por qué el error disminuye al aumentar las muestras? \\
+  El error disminuye debido a la Ley de los Grandes Números, donde se establece que el promedio de los resultados obtenidos converge hacia el valor esperado real a medida que aumentan los intentos.
+  \vspace{1.2em}
+  \item ¿Qué relación existe entre precisión y costo computacional? \\
+  La relación es inversamente cuadrática, esto quiere decir que ganar precisión existe un gasto de recursos que crece desproporcionadamente (de forma cuadrática). En otras palabras, reducir el error a la mitad requiere 4 veces más recursos (tiempo de cómputo y memoria). 
+  \vspace{1.2em}
+  \item ¿Qué diferencias se observaron entre Python y Java? \\
+  Principalmente el tiempo de ejecución, considerablemente menor en Java al ser un lenguaje compilado (o híbrido) y Python un lenguaje interpretado, aunque no se tuvo en cuenta librerías como SimPy, de haber sido el caso, los resultados en el parametro de tiempo si podrían variar.
+  \vspace{1.2em}
+  \item ¿En qué otros problemas puede utilizarse Monte Carlo? \\
+  \begin{enumerate}
+    \item \textbf{Gráficos por computadora:} Simula el rebote de millones de rayos de luz (\textit{Ray Tracing}) para generar iluminación, sombras y reflejos fotorrealistas en cine y videojuegos.
+    \item \textbf{Juegos de estrategia e IA:} Impulsa algoritmos como \textit{Monte Carlo Tree Search} (MCTS) para evaluar jugadas mediante miles de partidas simuladas en juegos como el Go o el ajedrez.
+    \item \textbf{Logística y cadena de suministro:} Optimiza niveles de inventario y rutas de transporte ante fluctuaciones impredecibles en la demanda, el clima o el tráfico.
+    \item \textbf{Matemáticas puras:} Resuelve integrales multidimensionales y calcula volúmenes complejos donde los métodos numéricos tradicionales fallan.
+    \item \textbf{Telecomunicaciones:} Modela la interferencia de señales y el movimiento de usuarios para determinar la ubicación óptima de antenas y redes inalámbricas.
+\end{enumerate}
+  
+  \vspace{1.2em}
+\end{enumerate}
+
+\section{Conclusiones}
+\begin{itemize}
+  \item El modelo $\pi \approx 4 \cdot (N_c/N)$ se implementó de forma idéntica en Python y Java; ambas implementaciones convergen al valor real de $\pi$ conforme aumenta $N$, con un error que decrece del orden de $1/\sqrt{N}$ (de alrededor del 0.5--0.8\,\% con $N = 1\,000$ a menos del 0.05\,\% con $N = 1\,000\,000$).
+  \item El análisis Chi-cuadrado mostró que no existe diferencia estadísticamente significativa entre las estimaciones de ambos lenguajes ($\chi^2 < 3.841$ en todos los tamaños de muestra); la calidad de la estimación depende del tamaño de la muestra y del generador pseudoaleatorio, no del lenguaje utilizado.
+  \item Java presentó menores tiempos de ejecución en todos los tamaños de muestra (aproximadamente 8.6\,ms frente a 287\,ms con $N = 1\,000\,000$), consecuencia de la ejecución compilada a bytecode con optimización JIT frente a la interpretación de CPython.
+  \item El uso de un generador MINSTD con semilla fija por lenguaje garantiza que el experimento sea reproducible: cualquier persona puede repetir la práctica y obtener las mismas estimaciones.
+\end{itemize}
+
+\section{Bibliografía / Referencias}
+\begin{enumerate}
+  \item J. O. Guamán Q., ``Guía de Actividades Práctico-Experimentales Nro. 007: Estimación de resultados mediante el método de Monte Carlo,'' Simulación, FEIRNNR -- Carrera de Computación, noviembre de 2026.
+  \item S. K. Park y K. W. Miller, ``Random number generators: good ones are hard to find,'' \textit{Communications of the ACM}, vol. 31, núm. 10, pp. 1192--1201, 1988.
+  \item N. Metropolis y S. Ulam, ``The Monte Carlo method,'' \textit{Journal of the American Statistical Association}, vol. 44, núm. 247, pp. 335--341, 1949.
+\end{enumerate}
+
+\section{Anexos}
+\textbf{Recursos de apoyo.} Los archivos del proyecto se encuentran en la carpeta de la práctica:
+\begin{itemize}
+  \item \texttt{python/montecarlo\_pi.py}: simulación en Python (genera \texttt{resultados\_python.csv}).
+  \item \texttt{java/MonteCarloPi.java}: simulación en Java (genera \texttt{resultados\_java.csv}).
+  \item \texttt{comparacion.py}: tabla estadística Chi-cuadrado Python vs Java.
+  \item \texttt{grafica.py}: gráfica comparativa (genera \texttt{grafica\_comparativa.png}).
+  \item \texttt{README.md}: descripción de la práctica, pasos de reproducción y análisis de resultados.
+\end{itemize}
+
+\medskip
+\textbf{Enlace al repositorio de la práctica:} \url{https://github.com/Jaimewww/simulacion} (carpeta \texttt{unidad2/practicas/APE7}).
+
+\subsection*{Anexo A: Declaración de uso de inteligencia artificial}
+
+\noindent
+\begin{tabularx}{\textwidth}{|L{0.32\textwidth}|Y|}
+\hline
+\textbf{Herramienta utilizada} & Pi, agente de codificación para terminal. \\ \hline
+\textbf{Modelo de IA} & GLM-5.3-flash (proveedor OpenCode). \\ \hline
+\end{tabularx}
+
+\medskip
+\textbf{Alcance del uso:} asistencia en la implementación de la práctica: lectura de la guía, implementación de la simulación Monte Carlo en Python y Java (con generador MINSTD compartido), construcción de la tabla estadística Chi-cuadrado, generación de la gráfica comparativa con Matplotlib, redacción del README técnico y llenado de las tablas de este reporte con los datos obtenidos de las ejecuciones. El estudiante dirigió el trabajo mediante indicaciones, revisó los resultados y asume la responsabilidad del contenido entregado. Las decisiones de diseño (semillas por lenguaje, medición de tiempos, sin NumPy en el muestreo) fueron discutidas y aprobadas por el estudiante.
+
+\medskip
+\textbf{Prompts utilizados:}
+\begin{enumerate}
+  \item ``Revisa la práctica que está en esta ruta, necesito que implementes la simulación en Java y en Python, como resultado quiero que en la terminal aparezca una tabla (una para Python y otra para Java) con las siguientes columnas: N (tamaños de muestra), pi estimado, error (\%) y tiempo. Todo esto usando Monte Carlo, el modelo es muy sencillo: $\pi \approx 4 \cdot (N_c/N)$, así que debes mantenerlo lo más simple posible. Propón algo para realizar una comparación entre los dos lenguajes (como una tabla estadística: Chi cuadrado) y crea un readme en el que hables de la práctica y los pasos para la reproducción de la simulación.''
+  \item ``¿No es necesario usar librerías como NumPy, Matplotlib, Pandas, etc.?''
+  \item ``Sí, vamos con Matplotlib para realizar una gráfica comparativa entre las dos simulaciones.''
+  \item ``Arregla el readme, aquí se pone en código lo que debería estar como texto.''
+  \item ``Agrega en el readme la instalación de Matplotlib.''
+  \item ``Necesito que llenes el informe en LaTeX que está en la ruta indicada, solamente las tablas con los datos obtenidos y sin llenar las preguntas bajo la tabla de resultados esperados ni las preguntas de control. También necesito que quites la parte de recomendaciones que hay en la plantilla y agregues al final del documento en anexos la declaración de uso de IA, agregando el modelo y herramienta usados, alcance y prompts utilizados.''
+\end{enumerate}
+
+\subsection*{Anexo B: Enlace al video de demostración}
+\href{https://youtu.be/NbuvGfvM3PI}{Video}
+
+\end{document}

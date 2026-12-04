@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{helvet}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{
+  a4paper,
+  left=3.0cm,
+  right=3.0cm,
+  top=2.35cm,
+  bottom=2.35cm,
+  headheight=1.9cm,
+  headsep=0.45cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.08}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=1.35cm]{reporte_tecnico_overleaf_logo.png}}
+\fancyhead[R]{\vspace{0.1cm}\small FEIRNNR - Carrera de Computación}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\headrule}{%
+  {\color{gray!65}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}%
+}
+\makeatother
+
+\titleformat{\section}
+  {\bfseries\fontsize{15}{17}\selectfont}
+  {\thesection.}{0.8em}{}
+\titlespacing*{\section}{0pt}{0.7ex}{0.2ex}
+
+\newcommand{\enlacecodigo}[1]{%
+  \href{https://github.com/Jaimewww/simulacion/blob/4a8331554f20e178930bdd903e809aace7d89de0/unidad2/practicas/APE9/#1}{\nolinkurl{#1}}%
+}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\vspace*{0.15cm}
+
+\begin{center}
+{\bfseries\fontsize{23}{26}\selectfont
+Reporte Técnico de Actividades\\
+Práctico-Experimentales Nro. 009\par}
+\end{center}
+
+\section{Datos de Identificación del Estudiante y la Práctica}
+
+\noindent
+\begin{tabularx}{\textwidth}{|L{0.43\textwidth}|Y|}
+\hline
+\textbf{Nombre del estudiante(s)} & (colocar su nombre completo) \\ \hline
+\textbf{Asignatura} & Simulación \\ \hline
+\textbf{Ciclo} & 5 \\ \hline
+\textbf{Unidad} & U2: Generación de números pseudoaleatorios y generación de variables aleatorias \\ \hline
+\textbf{Resultado de aprendizaje de la unidad} & R2. Interpreta los resultados de una Simulación, bajo los principios de solidaridad, transparencia, responsabilidad y honestidad. \\ \hline
+\textbf{Práctica Nro.} & 09 \\ \hline
+\textbf{Título de la Práctica} & Generación de variables aleatorias mediante el método de aceptación-rechazo de Von Neumann \\ \hline
+\textbf{Nombre del Docente} & José O. Guamán Q. \\ \hline
+\textbf{Fecha} & 26 de noviembre de 2026 -- 27 de noviembre de 2026 \\ \hline
+\textbf{Horario} & Jueves 10h30 -- 11h30\\Viernes 07h30 -- 09h30 \\ \hline
+\textbf{Lugar} & Aula \\ \hline
+\textbf{Tiempo planificado en el Sílabo} & 3 horas \\ \hline
+\end{tabularx}
+
+\section{Objetivo(s) de la Práctica}
+
+\begin{itemize}
+  \item Implementar y analizar el método de aceptación-rechazo de Von Neumann para generar variables aleatorias que sigan una distribución de probabilidad objetivo, utilizando distribuciones propuestas y herramientas computacionales en Python.
+\end{itemize}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Comprender los fundamentos matemáticos del método de aceptación-rechazo y sus condiciones de aplicación.
+  \item Implementar el algoritmo de aceptación-rechazo mediante Python.
+  \item Generar muestras aleatorias a partir de una distribución objetivo utilizando una distribución propuesta.
+  \item Visualizar gráficamente los valores aceptados y rechazados.
+  \item Calcular e interpretar la eficiencia del algoritmo.
+  \item Analizar cómo influye la elección de la distribución propuesta en el rendimiento del método.
+\end{enumerate}
+
+\section{Materiales, Reactivos, Equipos y Herramientas}
+
+\begin{itemize}
+  \item Computador.
+  \item Python 3.x (Jupyter Notebook / Google Colab o entorno local).
+  \item Java (JDK), compilado y ejecutado desde la línea de comandos como segunda implementación comparativa.
+  \item Entorno de desarrollo integrado (VS Code / IntelliJ IDEA).
+  \item Generador de números pseudoaleatorios del lenguaje (\texttt{random.Random} de Python y \texttt{java.util.Random} de Java).
+  \item NumPy: generación de números aleatorios y operaciones numéricas \cite{numpy2024}.
+  \item Matplotlib: representación gráfica de resultados \cite{hunter2007}.
+  \item SciPy: funciones estadísticas y distribuciones de probabilidad.
+\end{itemize}
+
+\section{Procedimiento / Metodología Ejecutada}
+
+El desarrollo se estructuró siguiendo el patrón de arquitectura \textbf{Model--View--Controller (MVC)}, tanto en Java como en Python, con la misma semilla pseudoaleatoria (42) para que ambas implementaciones sean reproducibles en cada implementación. El algoritmo sigue el método estudiado en la semana 9 \cite{guaman2026}.
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Modelo:} define la distribución objetivo $f(x)$ y su constante de aceptación $M$; encapsula el algoritmo de Von Neumann: para cada candidato genera $X \sim U(0,1)$ y $U \sim U(0,1)$, y acepta $X$ si $U \le f(X)/(M \cdot g(X))$; con $g(x) = 1$ queda $U \le f(X)/M$.
+  \item \textbf{Vista:} presenta por consola la tabla de $N$, aceptados, rechazados y eficiencia; en Python además genera la gráfica de la curva objetivo con los puntos aceptados/rechazados y el histograma de valores aceptados usando Matplotlib.
+  \item \textbf{Controlador:} orquesta las corridas con $N = 1000$, $5000$ y $10000$ para la distribución $f(x) = 2x$ ($M = 2$), ejecuta la actividad complementaria con $f(x) = 3x^2$ ($M = 3$) y solicita el cálculo de la eficiencia $E = (N_A/N_G) \times 100$ para compararla con la eficiencia teórica $E_T = (1/M) \times 100$.
+\end{enumerate}
+
+\subsection{Estructura del código}
+
+\begin{itemize}
+  \item \textbf{Java} (\texttt{simulacion\_java/src}):\par
+    \texttt{model/} (\texttt{Distribution}, \texttt{TargetDistribution2x},\newline
+    \texttt{TargetDistribution3x2}, \texttt{SimulationResult}).\par
+    \texttt{view/} (\texttt{ConsoleView}).\par
+    \texttt{controller/} (\texttt{SimulationController}).\par
+    \texttt{cli/} (\texttt{Main}).
+  \item \textbf{Python} (\texttt{simulacion\_python}): \texttt{model.py}, \texttt{view.py}, \texttt{controller.py} y \texttt{main.py}. Las gráficas se guardan en \texttt{plots/}.
+\end{itemize}
+
+\subsection{Algoritmo implementado}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Definir el número de candidatos $N$.
+  \item Definir la constante $M$ (2 para $f(x) = 2x$; 3 para $f(x) = 3x^2$).
+  \item Inicializar contadores de aceptados y rechazados.
+  \item Repetir $N$ veces: generar $X$ y $U \sim U(0,1)$; calcular $R = f(X)/(M \cdot g(X))$; si $U \le R$, aceptar el candidato, si no, rechazarlo.
+  \item Calcular la eficiencia experimental $E = (\text{aceptados}/N) \times 100$.
+  \item Mostrar los resultados y generar las gráficas.
+\end{enumerate}
+
+\section{Resultados}
+
+\subsection{\texorpdfstring{Distribución principal: $f(x) = 2x$, constante $M = 2$, eficiencia teórica $E_T = 50\%$}{Distribución principal: f(x) = 2x, M = 2, eficiencia teórica 50\%}}
+
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\textbf{Lenguaje} & \textbf{Candidatos} & \textbf{Aceptados} & \textbf{Rechazados} & \textbf{Eficiencia (\%)} \\ \hline
+Java & 1\,000 & 504 & 496 & 50,40 \\
+Python & 1\,000 & 515 & 485 & 51,50 \\ \hline
+Java & 5\,000 & 2\,454 & 2\,546 & 49,08 \\
+Python & 5\,000 & 2\,513 & 2\,487 & 50,26 \\ \hline
+Java & 10\,000 & 5\,001 & 4\,999 & 50,01 \\
+Python & 10\,000 & 5\,008 & 4\,992 & 50,08 \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{\texorpdfstring{Actividad complementaria: $f(x) = 3x^2$, constante $M = 3$, eficiencia teórica $E_T = 33{,}33\%$}{Actividad complementaria: f(x) = 3x al cuadrado, M = 3, eficiencia teórica 33,33\%}}
+
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\textbf{Lenguaje} & \textbf{Candidatos} & \textbf{Aceptados} & \textbf{Rechazados} & \textbf{Eficiencia (\%)} \\ \hline
+Java & 1\,000 & 335 & 665 & 33,50 \\
+Python & 1\,000 & 329 & 671 & 32,90 \\ \hline
+Java & 5\,000 & 1\,602 & 3\,398 & 32,04 \\
+Python & 5\,000 & 1\,662 & 3\,338 & 33,24 \\ \hline
+Java & 10\,000 & 3\,327 & 6\,673 & 33,27 \\
+Python & 10\,000 & 3\,366 & 6\,634 & 33,66 \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Gráficas}
+
+Las gráficas de la curva de aceptación-rechazo y el histograma se generaron con la implementación en Python:
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/aceptacion_rechazo_curva.png}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/histograma_aceptados.png}
+\end{center}
+
+\section{Análisis de resultados}
+
+Para la distribución \(f(x)=2x\), la eficiencia teórica fue de \(50{,}00\%\). Java obtuvo \(50{,}40\%\), \(49{,}08\%\) y \(50{,}01\%\), mientras que Python obtuvo \(51{,}50\%\), \(50{,}26\%\) y \(50{,}08\%\). Con \(N=10\,000\), las diferencias absolutas respecto a la teoría fueron de \(0{,}01\) y \(0{,}08\) puntos porcentuales, respectivamente. En Java, la desviación aumentó entre \(1\,000\) y \(5\,000\) candidatos antes de disminuir en la última corrida.
+
+Para \(f(x)=3x^2\), la eficiencia teórica fue de aproximadamente \(33{,}33\%\). Con \(N=10\,000\), Java aceptó \(3\,327\) candidatos y Python \(3\,366\), con eficiencias de \(33{,}27\%\) y \(33{,}66\%\). Estas tasas quedaron a \(0{,}06\) y \(0{,}33\) puntos porcentuales de la referencia, respectivamente. Para cada tamaño de corrida y en ambos lenguajes se aceptó una fracción menor que con \(f(x)=2x\), en concordancia con el aumento de \(M\) de \(2\) a \(3\) al mantener la misma propuesta uniforme.
+
+Las cuatro eficiencias obtenidas con \(10\,000\) candidatos fueron más cercanas a sus respectivos valores teóricos que las de \(1\,000\). La cercanía observada puede fluctuar entre corridas, como ocurrió en Java para ambas distribuciones y en Python para \(f(x)=3x^2\). Con candidatos independientes, la variabilidad de la proporción aceptada disminuye al aumentar \(N\). Estas corridas comparan tasas de aceptación. La distribución de los valores aceptados se examina por separado mediante el histograma.
+
+\section{Preguntas de Control}
+
+\begin{enumerate}[label=\arabic*., itemsep=0.65em]
+  \item \textbf{¿Cuál es el fundamento matemático del método de aceptación-rechazo de Von Neumann?}
+
+  Se genera un candidato \(X\) con densidad propuesta \(g\) y, de manera independiente, \(U\sim\mathrm{Uniforme}(0,1)\). Se acepta \(X\) cuando \(U\le f(X)/(Mg(X))\). Si \(A\) denota la aceptación, para cualquier conjunto medible \(B\) se obtiene
+  \[
+    P(X\in B,A)=\int_B g(x)\frac{f(x)}{Mg(x)}\,dx
+                =\frac{1}{M}\int_B f(x)\,dx.
+  \]
+  Como \(f\) integra uno, \(P(A)=1/M\). Al dividir la expresión por \(P(A)\), se obtiene \(P(X\in B\mid A)=\int_B f(x)\,dx\). Así, los valores aceptados siguen la distribución objetivo \cite[cap. II, sec. 3]{devroye1986}.
+
+  \item \textbf{¿Por qué es necesario utilizar una constante \(M\) para aplicar este método?}
+
+  \(M\) escala la propuesta para formar una envolvente que cubra la densidad objetivo, es decir, \(f(x)\le Mg(x)\) en todo el soporte de \(f\). Esto mantiene el cociente de aceptación entre cero y uno. Para la propuesta uniforme de esta práctica, \(g(x)=1\) en \([0,1]\), por lo que basta tomar el máximo de \(f\) en ese intervalo. Se obtienen \(M=2\) para \(2x\) y \(M=3\) para \(3x^2\) \cite[cap. II, sec. 3]{devroye1986}.
+
+  \item \textbf{¿Qué representa la variable aleatoria uniforme \(U\) en el algoritmo?}
+
+  \(U\) es el número auxiliar que decide la aceptación mediante la comparación con el umbral \(f(X)/(Mg(X))\). Por su distribución uniforme y su independencia de \(X\), si se propone \(x\) la probabilidad de quedar por debajo de ese umbral es exactamente \(f(x)/(Mg(x))\) \cite[cap. II, sec. 3]{devroye1986}.
+
+  \item \textbf{¿Por qué algunos candidatos generados son rechazados?}
+
+  Se rechaza un candidato cuando \(U>f(X)/(Mg(X))\). La propuesta genera candidatos con densidad \(g\) y el filtro reduce su frecuencia de acuerdo con la proporción entre \(f\) y la envolvente. Por ejemplo, para \(f(x)=2x\) con \(M=2\) la probabilidad de aceptar el candidato \(x=0{,}25\) es \(0{,}25\) \cite[cap. II, sec. 3]{devroye1986}.
+
+  \item \textbf{¿Qué relación existe entre la constante \(M\) y la eficiencia del algoritmo?}
+
+  La proporción teórica aceptada es \(p=1/M\), equivalente a \(100/M\) por ciento. Cuando los intentos son independientes, se necesitan en promedio \(M\) candidatos para obtener una aceptación. Con \(M=2\) se espera aceptar el \(50\%\) y con \(M=3\), aproximadamente el \(33{,}33\%\) \cite[cap. II, sec. 3]{devroye1986}.
+
+  \item \textbf{¿Qué consecuencias tiene seleccionar una distribución propuesta muy diferente de la distribución objetivo?}
+
+  Si \(g\) es pequeña donde \(f\) concentra masa, el cociente \(f/g\) puede ser grande y exigir un \(M\) mayor. Esto causa más rechazos y más intentos por muestra aceptada. Si la propuesta tiene densidad cero en una región con masa objetivo positiva, o si \(f/g\) no está acotado, no existe una envolvente válida con \(M\) finito para esa propuesta \cite[cap. II, sec. 3]{devroye1986}.
+
+  \item \textbf{¿Qué sucede con la precisión de los resultados cuando se incrementa el número de muestras?}
+
+  Con \(N\) candidatos independientes, la proporción de aceptados \(\widehat p=N_A/N\) converge a \(p=1/M\) por la ley de los grandes números. Cada aceptación es un resultado de Bernoulli, por lo que el error estándar de \(\widehat p\) es \(\sqrt{p(1-p)/N}\). Al aumentar \(N\), disminuye la variabilidad de la estimación, aunque la diferencia con la teoría puede crecer entre dos corridas particulares \cite[sec. 3.7]{kroeseBotev2025}.
+
+  \item \textbf{¿En qué situaciones resulta conveniente utilizar aceptación-rechazo en lugar del método de la transformada inversa?}
+
+  Es una opción cuando evaluar \(f\) es sencillo, la inversa de su acumulada \(F^{-1}\) es difícil o costosa de calcular y se dispone de una propuesta fácil de simular con una envolvente ajustada. En los ejemplos de la práctica sí existen inversas simples, \(u^{1/2}\) y \(u^{1/3}\), respectivamente. La elección de aceptación-rechazo en estos casos permite estudiar el algoritmo y medir su eficiencia \cite[sec. 6.4]{smithSturrock2024}.
+\end{enumerate}
+
+\section{Conclusiones}
+
+\begin{itemize}
+  \item Se implementó el método de aceptación-rechazo en Java y Python con una propuesta uniforme en \([0,1]\). Con \(10\,000\) candidatos, las eficiencias se ubicaron entre \(50{,}01\%\) y \(50{,}08\%\) para \(f(x)=2x\), y entre \(33{,}27\%\) y \(33{,}66\%\) para \(f(x)=3x^2\).
+  \item Al usar la misma propuesta uniforme, la segunda distribución requirió una envolvente de mayor altura. El incremento de \(M=2\) a \(M=3\) redujo la eficiencia teórica del \(50{,}00\%\) al \(33{,}33\%\), una diferencia que se observó en ambos lenguajes para los tres tamaños de corrida.
+  \item Las corridas de \(10\,000\) candidatos quedaron a menos de \(0{,}34\) puntos porcentuales de las eficiencias teóricas. Las fluctuaciones intermedias muestran que aumentar el número de candidatos mejora la precisión esperada de la estimación, aunque la diferencia observada puede aumentar en una corrida particular.
+\end{itemize}
+
+\section{Recomendaciones}
+
+\begin{itemize}
+  \item Fijar la semilla del generador pseudoaleatorio al ejecutar las corridas, tal como se hizo en ambas implementaciones, para que los experimentos sean reproducibles y comparables entre Java y Python.
+  \item Automatizar el cálculo del error absoluto entre la eficiencia experimental y la teórica ($E_T = 1/M$) para cuantificar la calidad de la estimación con distintos valores de $N$.
+  \item Al extender el método a otras distribuciones objetivo, verificar que $f(x) \le M \cdot g(x)$ en todo el dominio antes de ejecutar el algoritmo; de lo contrario, la aceptación no produjo una muestra válida de la distribución objetivo.
+\end{itemize}
+
+\renewcommand{\refname}{Bibliografía / Referencias}
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\section{Anexos}
+
+\subsection{Repositorio de la práctica}
+
+El \href{https://github.com/Jaimewww/simulacion/tree/main/unidad2/practicas/APE9}{repositorio de la práctica} reúne el código fuente, las gráficas y las instrucciones de ejecución. Los enlaces de los anexos apuntan a la versión publicada de los archivos fuente; no hace falta incluirlos en el proyecto de Overleaf.
+
+\subsection{Comandos de ejecución}
+
+\begin{itemize}
+  \item \textbf{Java (consola, desde \texttt{simulacion\_java}):}
+\begin{quote}
+\texttt{javac -d out \$(find src -name '*.java')}\\
+\texttt{java -cp out cli.Main}
+\end{quote}
+  \item \textbf{Python (o ejecutar en Google Colab):}
+\begin{quote}
+\texttt{cd simulacion\_python}\\
+\texttt{python3 main.py}
+\end{quote}
+\end{itemize}
+
+\subsection{Código fuente Java}
+
+\begin{itemize}
+  \item \enlacecodigo{simulacion_java/src/model/Distribution.java}
+  \item \enlacecodigo{simulacion_java/src/model/TargetDistribution2x.java}
+  \item \enlacecodigo{simulacion_java/src/model/TargetDistribution3x2.java}
+  \item \enlacecodigo{simulacion_java/src/model/SimulationResult.java}
+  \item \enlacecodigo{simulacion_java/src/view/ConsoleView.java}
+  \item \enlacecodigo{simulacion_java/src/controller/SimulationController.java}
+  \item \enlacecodigo{simulacion_java/src/cli/Main.java}
+\end{itemize}
+
+\subsection{Código fuente Python}
+
+\begin{itemize}
+  \item \enlacecodigo{simulacion_python/model.py}
+  \item \enlacecodigo{simulacion_python/view.py}
+  \item \enlacecodigo{simulacion_python/controller.py}
+  \item \enlacecodigo{simulacion_python/main.py}
+\end{itemize}
+
+\section{Declaración de uso de IA}
+
+Se declara que durante la elaboración de esta práctica se utilizó un asistente de inteligencia artificial (pi, agente de codificación) para las siguientes tareas: lectura de la guía de práctica PDF, redacción de las secciones descriptivas (datos, objetivos, materiales, procedimiento) del presente reporte técnico, y construcción de las simulaciones en Java y en Python siguiendo el patrón de arquitectura MVC, incluida la generación de las gráficas con Matplotlib. El estudiante revisó, ejecutó y verificó las simulaciones, y proporcionó los datos de las corridas. Para la revisión del informe se utilizó ChatGPT para organizar las tablas y elaborar las respuestas de control, el análisis y las conclusiones, y NotebookLM para localizar las fuentes de las preguntas de control. La revisión final del contenido corresponde al estudiante.
+
+\noindent\textbf{Prompt utilizado:}
+
+\begin{quote}
+``Lee la guía de práctica que está en esta ruta, es el pdf llamado ape\_guia simulacion semana 9.pdf, necesito que llenes la plantilla de LaTeX que está en la ruta reporte\_tecnico\_APE\_Computacion/ que está dentro de este directorio con los datos básicos de la práctica. Necesito que me propongas una estructura para las simulaciones en Java y en Python, que patrón debería utilizar una estructura de carpetas, mantenlo simple, evita la sobreingeniería.''
+\end{quote}
+
+\end{document}
